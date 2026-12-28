@@ -27,6 +27,7 @@ jobs:
     strategy:
       matrix:
         gemfile:
+          - Gemfile # the lockfile Dependabot updates
           - rails_7.1
           - rails_7.2
           - rails_8.0
@@ -34,7 +35,7 @@ jobs:
           - rails_main
 
     env:
-      BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/${{ matrix.gemfile }}.gemfile
+      BUNDLE_GEMFILE: ${{ github.workspace }}/${{ matrix.gemfile == 'Gemfile' && 'Gemfile' || format('gemfiles/{0}.gemfile', matrix.gemfile) }}
 
     steps:
       - name: Install packages
