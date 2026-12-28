@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_10_07_000000) do
+ActiveRecord::Schema[7.1].define(version: 2026_10_07_000000) do
   create_table "refer_referral_codes", force: :cascade do |t|
     t.string "referrer_type", null: false
     t.integer "referrer_id", null: false
